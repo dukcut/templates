@@ -30,14 +30,14 @@
     "heading": {
       "size": 0.08,
       "color": "#ffffff",
-      "align": "left",
-      "max_width": 0.78,
+      "align": "center",
+      "max_width": 0.8,
       "shadow": true
     },
     "subhead": {
       "size": 0.04,
       "color": "#cbd5e1",
-      "align": "left",
+      "align": "center",
       "max_width": 0.75
     },
     "captions": {
@@ -90,11 +90,11 @@
             {
               "id": "ob_accent_clip",
               "shape": {
-                "size": [0.01, 0.18],
-                "radius": 0.005,
+                "size": [0.16, 0.008],
+                "radius": 0.004,
                 "color": "{{accent}}"
               },
-              "position": [-0.82, 0.56],
+              "position": [0, 0.41],
               "start": 0.1,
               "duration": 3.6,
               "fade_in": 0.25,
@@ -116,7 +116,7 @@
                   "out": "fade"
                 }
               },
-              "position": [-0.02, 0.5],
+              "position": [0, 0.54],
               "start": 0.15,
               "duration": 3.5
             }
@@ -136,7 +136,7 @@
                   "out": "fade"
                 }
               },
-              "position": [-0.02, 0.66],
+              "position": [0, 0.69],
               "start": 0.35,
               "duration": 3.3
             }
