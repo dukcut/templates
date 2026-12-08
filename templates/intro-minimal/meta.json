@@ -1,0 +1,16 @@
+{
+  "id": "intro-minimal",
+  "name": "Minimal Intro Bumper",
+  "kind": "block",
+  "summary": "Crisp 3-second opening title bumper with gradient backdrop, animated accent line, eyebrow and kinetic title.",
+  "description": "A clean 3-second intro sequence built to prepend onto an existing project with `--at 0 --ripple`, or to open a combined project (`dukcut templates use intro-minimal --append youtube-talking-head`).",
+  "tags": ["intro", "opener", "bumper", "title", "minimal"],
+  "aspect": ["16:9", "9:16"],
+  "duration": 3.0,
+  "pairs_with": [
+    "youtube-talking-head",
+    "product-launch-promo",
+    "outro-cta"
+  ],
+  "author": "dukcut"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "title-card-kinetic",
+  "name": "Kinetic Chapter Title Card",
+  "kind": "block",
+  "summary": "Reusable `chapter_card` composition with numbered badge and word-by-word kinetic reveal for section dividers.",
+  "description": "Adds a `chapter_card` composition (params: `number`, `heading`) and two styles (`chapter_num`, `chapter_heading`). Reuse it at every chapter boundary in tutorials, documentaries and long-form YouTube videos.",
+  "tags": ["chapter", "title-card", "divider", "kinetic", "tutorial", "youtube"],
+  "aspect": ["16:9", "9:16"],
+  "duration": 3.5,
+  "pairs_with": [
+    "youtube-talking-head",
+    "product-launch-promo",
+    "look-cinematic-warm"
+  ],
+  "author": "dukcut"
+}

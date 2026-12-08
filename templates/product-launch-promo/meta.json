@@ -1,0 +1,16 @@
+{
+  "id": "product-launch-promo",
+  "name": "Product Launch Promo",
+  "kind": "project",
+  "summary": "Fast 3-beat 16:9 product reveal (Hook -> Reveal -> CTA) with kinetic typography and 1:1 / 9:16 variants.",
+  "description": "A 12-second high-contrast launch teaser built for software launches, changelogs and social promos. Structured in three crisp beats marked @hook, @reveal, and @cta, with gradient backdrops, animated accent geometry, kinetic word reveals, and built-in square and vertical variants.",
+  "tags": ["promo", "launch", "saas", "product", "ad", "kinetic", "teaser", "16:9"],
+  "aspect": ["16:9", "1:1", "9:16"],
+  "duration": 12.0,
+  "pairs_with": [
+    "look-cinematic-warm",
+    "title-card-kinetic",
+    "outro-cta"
+  ],
+  "author": "dukcut"
+}

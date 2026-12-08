@@ -1,0 +1,17 @@
+{
+  "id": "podcast-clip-9x16",
+  "name": "Podcast Vertical Clip (9:16)",
+  "kind": "project",
+  "summary": "Vertical 9:16 podcast highlight for Shorts, Reels and TikTok with live spectrum visualizer and karaoke caption style.",
+  "description": "A 1080x1920@30 audiogram and vertical podcast starter. Features a dark gradient canvas, top show-name badge, animated quote headline, live spectrum bars visualizer wired to the mix, and a high-contrast karaoke caption style ready for `dukcut subtitles --words --use podcast_captions`.",
+  "tags": ["podcast", "shorts", "reels", "tiktok", "vertical", "9:16", "visualizer", "audiogram"],
+  "aspect": ["9:16"],
+  "duration": 15.0,
+  "pairs_with": [
+    "lower-third-clean",
+    "caption-karaoke-bold",
+    "look-cinematic-warm",
+    "outro-cta"
+  ],
+  "author": "dukcut"
+}

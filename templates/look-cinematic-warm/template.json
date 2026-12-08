@@ -1,0 +1,42 @@
+{
+  "$vars": {
+    "duration": {
+      "description": "Duration of the adjustment clip in seconds (trim or extend to match your timeline)",
+      "default": 15
+    },
+    "opacity": {
+      "description": "Overall strength of the look (0 to 1)",
+      "default": 0.85
+    }
+  },
+  "tracks": [
+    {
+      "id": "look_warm",
+      "kind": "video",
+      "note": "Warm cinematic adjustment layer. Set duration to match your project length.",
+      "clips": [
+        {
+          "id": "cinematic_warm_grade",
+          "adjustment": {},
+          "start": 0,
+          "duration": "{{duration}}",
+          "opacity": "{{opacity}}",
+          "grade": {
+            "contrast": 1.08,
+            "saturation": 0.94,
+            "temperature": 0.12,
+            "gamma": 0.98
+          },
+          "effects": {
+            "vignette": 0.22,
+            "grain": {
+              "amount": 0.14,
+              "size": 0.002,
+              "response": 0.8
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

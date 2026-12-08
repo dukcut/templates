@@ -1,0 +1,120 @@
+{
+  "$vars": {
+    "number": {
+      "description": "Default chapter number badge text",
+      "default": "01"
+    },
+    "heading": {
+      "description": "Default chapter title",
+      "default": "Getting Started"
+    },
+    "accent": {
+      "description": "Badge accent hex color",
+      "default": "#10b981"
+    }
+  },
+  "styles": {
+    "chapter_num": {
+      "size": 0.04,
+      "color": "#09090b",
+      "letter_spacing": 0.08
+    },
+    "chapter_heading": {
+      "size": 0.1,
+      "color": "#ffffff",
+      "max_width": 0.8,
+      "shadow": true
+    }
+  },
+  "compositions": {
+    "chapter_card": {
+      "params": {
+        "number": "{{number}}",
+        "heading": "{{heading}}"
+      },
+      "tracks": [
+        {
+          "id": "cc_bg",
+          "kind": "video",
+          "clips": [
+            {
+              "id": "cc_backdrop",
+              "shape": {
+                "size": [1, 1],
+                "gradient": {
+                  "angle": 140,
+                  "stops": ["#0f172a", "#020617"]
+                }
+              },
+              "start": 0,
+              "duration": 3.5,
+              "fade_in": 0.25,
+              "fade_out": 0.35
+            }
+          ]
+        },
+        {
+          "id": "cc_badge_bg",
+          "kind": "video",
+          "clips": [
+            {
+              "id": "cc_pill",
+              "shape": {
+                "size": [0.1, 0.075],
+                "radius": 0.037,
+                "color": "{{accent}}"
+              },
+              "position": [0, -0.24],
+              "scale": [
+                { "t": 0, "v": 0.6, "ease": "out_back" },
+                { "t": 0.35, "v": 1.0 }
+              ],
+              "start": 0.1,
+              "duration": 3.15,
+              "fade_out": 0.3
+            }
+          ]
+        },
+        {
+          "id": "cc_badge_text",
+          "kind": "video",
+          "clips": [
+            {
+              "id": "cc_num_clip",
+              "text": {
+                "style": "chapter_num",
+                "content": "${number}"
+              },
+              "position": [0, -0.24],
+              "start": 0.15,
+              "duration": 3.1,
+              "fade_in": 0.2,
+              "fade_out": 0.3
+            }
+          ]
+        },
+        {
+          "id": "cc_heading_track",
+          "kind": "video",
+          "clips": [
+            {
+              "id": "cc_heading_clip",
+              "text": {
+                "style": "chapter_heading",
+                "content": "${heading}",
+                "animate": {
+                  "in": { "preset": "rise", "by": "word", "duration": 0.55 },
+                  "out": "fade"
+                }
+              },
+              "position": [0, 0.05],
+              "start": 0.2,
+              "duration": 3.05
+            }
+          ]
+        }
+      ],
+      "note": "Reusable 3.5s chapter title card. Override params {number, heading} per chapter."
+    }
+  }
+}

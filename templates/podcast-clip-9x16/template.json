@@ -1,0 +1,174 @@
+{
+  "$vars": {
+    "show_name": {
+      "description": "Podcast or channel badge label at the top",
+      "default": "THE BUILDER PODCAST"
+    },
+    "episode_title": {
+      "description": "Highlight hook shown above the visualizer",
+      "default": "Why small teams ship faster"
+    },
+    "footer": {
+      "description": "Episode number or handle at the bottom",
+      "default": "EP. 42  •  @podcast"
+    },
+    "accent": {
+      "description": "Accent hex color for badge and visualizer",
+      "default": "#f59e0b"
+    },
+    "duration": {
+      "description": "Clip length in seconds",
+      "default": 15
+    }
+  },
+  "version": 1,
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "background": {
+      "kind": "radial",
+      "center": [0.5, 0.38],
+      "radius": 0.9,
+      "stops": ["#1e1b4b", "#09090b"]
+    },
+    "loudness": -14
+  },
+  "assets": {},
+  "styles": {
+    "badge_label": {
+      "size": 0.024,
+      "color": "#09090b",
+      "letter_spacing": 0.08
+    },
+    "episode_heading": {
+      "size": 0.055,
+      "color": "#ffffff",
+      "max_width": 0.84,
+      "line_height": 1.15,
+      "shadow": true
+    },
+    "footer_text": {
+      "size": 0.024,
+      "color": "#94a3b8",
+      "letter_spacing": 0.05
+    },
+    "podcast_captions": {
+      "size": 0.048,
+      "color": "#ffffff",
+      "max_width": 0.86,
+      "outline": 0.12,
+      "outline_color": "#000000",
+      "shadow": true,
+      "karaoke": {
+        "entrance": "pop",
+        "active_color": "{{accent}}",
+        "active_scale": 1.12
+      }
+    }
+  },
+  "tracks": [
+    {
+      "id": "badge_bg",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "show_pill",
+          "shape": {
+            "size": [0.58, 0.046],
+            "radius": 0.023,
+            "color": "{{accent}}"
+          },
+          "position": [0, -0.68],
+          "start": 0,
+          "duration": "{{duration}}",
+          "fade_in": 0.25
+        }
+      ]
+    },
+    {
+      "id": "badge_text",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "show_label",
+          "text": {
+            "style": "badge_label",
+            "content": "{{show_name}}"
+          },
+          "position": [0, -0.68],
+          "start": 0,
+          "duration": "{{duration}}",
+          "fade_in": 0.25
+        }
+      ]
+    },
+    {
+      "id": "headline",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "episode_title",
+          "text": {
+            "style": "episode_heading",
+            "content": "{{episode_title}}",
+            "animate": {
+              "in": { "preset": "rise", "by": "word", "duration": 0.6 }
+            }
+          },
+          "position": [0, -0.45],
+          "start": 0.1,
+          "duration": "{{duration}}"
+        }
+      ]
+    },
+    {
+      "id": "visualizer",
+      "kind": "video",
+      "note": "Reacts automatically once you add your podcast audio clip on an audio track.",
+      "clips": [
+        {
+          "id": "spectrum",
+          "visualizer": {
+            "kind": "bars",
+            "layout": "center",
+            "size": [0.82, 0.2],
+            "count": 36,
+            "gap": 0.32,
+            "round": true,
+            "color": "{{accent}}"
+          },
+          "position": [0, 0.08],
+          "start": 0,
+          "duration": "{{duration}}"
+        }
+      ]
+    },
+    {
+      "id": "footer",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "footer_clip",
+          "text": {
+            "style": "footer_text",
+            "content": "{{footer}}"
+          },
+          "position": [0, 0.78],
+          "start": 0,
+          "duration": "{{duration}}"
+        }
+      ]
+    },
+    {
+      "id": "subs",
+      "kind": "video",
+      "note": "Populate with `dukcut subtitles project.json --words --use podcast_captions --y 0.45`.",
+      "clips": []
+    }
+  ],
+  "markers": [
+    { "id": "hook", "at": 0, "note": "Opening highlight" }
+  ],
+  "note": "Vertical 9:16 podcast clip. Add an audio track with your podcast excerpt (or video track at the bottom for video podcasts) and run `dukcut subtitles --words --use podcast_captions --y 0.45`."
+}

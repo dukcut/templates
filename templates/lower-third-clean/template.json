@@ -1,0 +1,126 @@
+{
+  "$vars": {
+    "speaker": {
+      "description": "Default speaker name parameter",
+      "default": "Ana Ruiz"
+    },
+    "role": {
+      "description": "Default speaker role or title parameter",
+      "default": "Host & Engineer"
+    },
+    "accent": {
+      "description": "Vertical accent bar hex color",
+      "default": "#3b82f6"
+    }
+  },
+  "styles": {
+    "lt_name": {
+      "size": 0.048,
+      "color": "#ffffff",
+      "align": "left",
+      "max_width": 0.48
+    },
+    "lt_role": {
+      "size": 0.03,
+      "color": "#cbd5e1",
+      "align": "left",
+      "max_width": 0.48
+    }
+  },
+  "compositions": {
+    "lower_third": {
+      "params": {
+        "name": "{{speaker}}",
+        "role": "{{role}}"
+      },
+      "tracks": [
+        {
+          "id": "lt_card",
+          "kind": "video",
+          "clips": [
+            {
+              "id": "lt_card_bg",
+              "shape": {
+                "size": [0.48, 0.16],
+                "radius": 0.015,
+                "color": "#0f172a"
+              },
+              "position": [
+                { "t": 0, "v": [-0.58, 0.68], "ease": "out_cubic" },
+                { "t": 0.35, "v": [-0.46, 0.68] }
+              ],
+              "opacity": 0.88,
+              "start": 0,
+              "duration": 4,
+              "fade_in": 0.25,
+              "fade_out": 0.35
+            }
+          ]
+        },
+        {
+          "id": "lt_bar",
+          "kind": "video",
+          "clips": [
+            {
+              "id": "lt_accent_bar",
+              "shape": {
+                "size": [0.008, 0.12],
+                "radius": 0.004,
+                "color": "{{accent}}"
+              },
+              "position": [
+                { "t": 0, "v": [-0.94, 0.68], "ease": "out_cubic" },
+                { "t": 0.35, "v": [-0.88, 0.68] }
+              ],
+              "start": 0,
+              "duration": 4,
+              "fade_in": 0.2,
+              "fade_out": 0.35
+            }
+          ]
+        },
+        {
+          "id": "lt_name_track",
+          "kind": "video",
+          "clips": [
+            {
+              "id": "lt_name_clip",
+              "text": {
+                "style": "lt_name",
+                "content": "${name}",
+                "animate": {
+                  "in": { "preset": "rise", "by": "word", "duration": 0.4 },
+                  "out": "fade"
+                }
+              },
+              "position": [-0.39, 0.635],
+              "start": 0.1,
+              "duration": 3.85
+            }
+          ]
+        },
+        {
+          "id": "lt_role_track",
+          "kind": "video",
+          "clips": [
+            {
+              "id": "lt_role_clip",
+              "text": {
+                "style": "lt_role",
+                "content": "${role}",
+                "animate": {
+                  "in": { "preset": "fade", "by": "line", "duration": 0.35 },
+                  "out": "fade"
+                }
+              },
+              "position": [-0.39, 0.725],
+              "start": 0.22,
+              "duration": 3.73
+            }
+          ]
+        }
+      ],
+      "note": "Reusable 4s lower third. Place on any overlay track and override params {name, role}."
+    }
+  }
+}

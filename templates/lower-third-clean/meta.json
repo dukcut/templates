@@ -1,0 +1,16 @@
+{
+  "id": "lower-third-clean",
+  "name": "Clean Lower Third",
+  "kind": "block",
+  "summary": "Reusable lower-third composition with vertical accent bar, translucent dark card, and slide-in name + role.",
+  "description": "Adds a `lower_third` composition (params: `name`, `role`) and two text styles (`lt_name`, `lt_role`) to any project. Place it anywhere on your timeline as a composition clip and override `params` per speaker.",
+  "tags": ["lower-third", "title", "interview", "speaker", "minimal", "graphic"],
+  "aspect": ["16:9", "9:16"],
+  "duration": 4.0,
+  "pairs_with": [
+    "youtube-talking-head",
+    "podcast-clip-9x16",
+    "caption-karaoke-bold"
+  ],
+  "author": "dukcut"
+}

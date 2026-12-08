@@ -1,0 +1,681 @@
+{
+  "version": 1,
+  "repository": "dukcut/templates",
+  "templates": [
+    {
+      "id": "caption-karaoke-bold",
+      "name": "Bold Karaoke & Pill Caption Styles",
+      "kind": "block",
+      "summary": "Two ready-to-use word-by-word caption styles (`captions_karaoke` and `captions_pill`) for `dukcut subtitles --words --use`.",
+      "description": "Adds two high-contrast, mobile-legible text styles to any project without touching your timeline tracks: `captions_karaoke` (white bold outline with active yellow highlight and pop entrance) and `captions_pill` (rounded color pill behind the spoken word).",
+      "tags": [
+        "captions",
+        "subtitles",
+        "karaoke",
+        "shorts",
+        "reels",
+        "tiktok",
+        "style"
+      ],
+      "aspect": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "pairs_with": [
+        "youtube-talking-head",
+        "podcast-clip-9x16",
+        "lower-third-clean"
+      ],
+      "provides": {
+        "styles": [
+          "captions_karaoke",
+          "captions_pill"
+        ]
+      },
+      "variables": [
+        {
+          "name": "active_color",
+          "required": false,
+          "default": "#facc15",
+          "description": "Highlight color for the active word in `captions_karaoke`"
+        },
+        {
+          "name": "pill_color",
+          "required": false,
+          "default": "#2563eb",
+          "description": "Background pill color for the active word in `captions_pill`"
+        },
+        {
+          "name": "size",
+          "required": false,
+          "default": 0.062,
+          "description": "Letter height as a fraction of canvas height"
+        }
+      ],
+      "author": "dukcut",
+      "path": "templates/caption-karaoke-bold/template.json",
+      "readme": "templates/caption-karaoke-bold/README.md",
+      "sha256": "cc9aec543fba6c4d14dc4e314e5ac4fd28e171dad7260703a80a22eb5b2dc98d"
+    },
+    {
+      "id": "intro-minimal",
+      "name": "Minimal Intro Bumper",
+      "kind": "block",
+      "summary": "Crisp 3-second opening title bumper with gradient backdrop, animated accent line, eyebrow and kinetic title.",
+      "description": "A clean 3-second intro sequence built to prepend onto an existing project with `--at 0 --ripple`, or to open a combined project (`dukcut templates use intro-minimal --append youtube-talking-head`).",
+      "tags": [
+        "intro",
+        "opener",
+        "bumper",
+        "title",
+        "minimal"
+      ],
+      "aspect": [
+        "16:9",
+        "9:16"
+      ],
+      "duration": 3.0,
+      "pairs_with": [
+        "youtube-talking-head",
+        "product-launch-promo",
+        "outro-cta"
+      ],
+      "provides": {
+        "styles": [
+          "intro_eyebrow",
+          "intro_title"
+        ],
+        "tracks": [
+          "video",
+          "intro_accent",
+          "intro_eyebrow_track",
+          "titles"
+        ]
+      },
+      "variables": [
+        {
+          "name": "accent",
+          "required": false,
+          "default": "#3b82f6",
+          "description": "Accent line hex color"
+        },
+        {
+          "name": "eyebrow",
+          "required": false,
+          "default": "NEW EPISODE",
+          "description": "Small uppercase label above the title"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "default": "Programmatic Video",
+          "description": "Main intro headline"
+        }
+      ],
+      "author": "dukcut",
+      "path": "templates/intro-minimal/template.json",
+      "readme": "templates/intro-minimal/README.md",
+      "sha256": "8a71dce6ef71eecdfe1fc43b769859466f37389b7bcf5072cf28d3699d785d6a"
+    },
+    {
+      "id": "look-cinematic-warm",
+      "name": "Warm Cinematic Look",
+      "kind": "block",
+      "summary": "Adjustment-layer track adding warm film color grade, gentle contrast lift, subtle vignette and fine film grain.",
+      "description": "Adds a top adjustment track (`look_warm`) over the timeline that grades every track beneath it with warm temperature, slight contrast boost, slightly trimmed saturation, a soft vignette and subtle film grain. Adjust `opacity` to dial the strength up or down.",
+      "tags": [
+        "look",
+        "grade",
+        "color",
+        "cinematic",
+        "warm",
+        "film",
+        "adjustment"
+      ],
+      "aspect": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "duration": 60.0,
+      "pairs_with": [
+        "youtube-talking-head",
+        "product-launch-promo",
+        "social-quote-card",
+        "podcast-clip-9x16"
+      ],
+      "provides": {
+        "tracks": [
+          "look_warm"
+        ]
+      },
+      "variables": [
+        {
+          "name": "duration",
+          "required": false,
+          "default": 15,
+          "description": "Duration of the adjustment clip in seconds (trim or extend to match your timeline)"
+        },
+        {
+          "name": "opacity",
+          "required": false,
+          "default": 0.85,
+          "description": "Overall strength of the look (0 to 1)"
+        }
+      ],
+      "author": "dukcut",
+      "path": "templates/look-cinematic-warm/template.json",
+      "readme": "templates/look-cinematic-warm/README.md",
+      "sha256": "9af3cabc6c4d47c8b59ca040ecad3df8a2b2e2ac30c2f048227ec8698285c469"
+    },
+    {
+      "id": "lower-third-clean",
+      "name": "Clean Lower Third",
+      "kind": "block",
+      "summary": "Reusable lower-third composition with vertical accent bar, translucent dark card, and slide-in name + role.",
+      "description": "Adds a `lower_third` composition (params: `name`, `role`) and two text styles (`lt_name`, `lt_role`) to any project. Place it anywhere on your timeline as a composition clip and override `params` per speaker.",
+      "tags": [
+        "lower-third",
+        "title",
+        "interview",
+        "speaker",
+        "minimal",
+        "graphic"
+      ],
+      "aspect": [
+        "16:9",
+        "9:16"
+      ],
+      "duration": 4.0,
+      "pairs_with": [
+        "youtube-talking-head",
+        "podcast-clip-9x16",
+        "caption-karaoke-bold"
+      ],
+      "provides": {
+        "compositions": [
+          "lower_third"
+        ],
+        "styles": [
+          "lt_name",
+          "lt_role"
+        ]
+      },
+      "variables": [
+        {
+          "name": "accent",
+          "required": false,
+          "default": "#3b82f6",
+          "description": "Vertical accent bar hex color"
+        },
+        {
+          "name": "role",
+          "required": false,
+          "default": "Host & Engineer",
+          "description": "Default speaker role or title parameter"
+        },
+        {
+          "name": "speaker",
+          "required": false,
+          "default": "Ana Ruiz",
+          "description": "Default speaker name parameter"
+        }
+      ],
+      "author": "dukcut",
+      "path": "templates/lower-third-clean/template.json",
+      "readme": "templates/lower-third-clean/README.md",
+      "sha256": "4392530242985e32fa0d3a89dab6fb61b6297929149d18e8bd3d9eed4cce5872"
+    },
+    {
+      "id": "outro-cta",
+      "name": "Outro Call-to-Action Card",
+      "kind": "block",
+      "summary": "4-second closing subscribe / follow card with animated headline, pill CTA button and channel handle.",
+      "description": "A ready-to-append 4-second end screen built for YouTube, tutorials and social videos. Append onto a new project with `--append outro-cta` or onto an existing timeline with `dukcut templates add outro-cta project.json --at end`.",
+      "tags": [
+        "outro",
+        "cta",
+        "subscribe",
+        "end-screen",
+        "youtube"
+      ],
+      "aspect": [
+        "16:9",
+        "9:16"
+      ],
+      "duration": 4.0,
+      "pairs_with": [
+        "youtube-talking-head",
+        "product-launch-promo",
+        "podcast-clip-9x16",
+        "intro-minimal"
+      ],
+      "provides": {
+        "styles": [
+          "outro_cta_text",
+          "outro_handle",
+          "outro_headline"
+        ],
+        "tracks": [
+          "video",
+          "outro_btn",
+          "titles",
+          "outro_btn_label",
+          "outro_footer"
+        ]
+      },
+      "variables": [
+        {
+          "name": "accent",
+          "required": false,
+          "default": "#ef4444",
+          "description": "CTA button hex color"
+        },
+        {
+          "name": "cta",
+          "required": false,
+          "default": "Subscribe for more",
+          "description": "Button call-to-action label"
+        },
+        {
+          "name": "handle",
+          "required": false,
+          "default": "@channel",
+          "description": "Channel handle or website below the button"
+        },
+        {
+          "name": "headline",
+          "required": false,
+          "default": "Thanks for watching",
+          "description": "Main closing message"
+        }
+      ],
+      "author": "dukcut",
+      "path": "templates/outro-cta/template.json",
+      "readme": "templates/outro-cta/README.md",
+      "sha256": "00bd3a5d546f77a39576882e0fd9285b0d2032fbd8c6ae5f7eae48087fffd645"
+    },
+    {
+      "id": "podcast-clip-9x16",
+      "name": "Podcast Vertical Clip (9:16)",
+      "kind": "project",
+      "summary": "Vertical 9:16 podcast highlight for Shorts, Reels and TikTok with live spectrum visualizer and karaoke caption style.",
+      "description": "A 1080x1920@30 audiogram and vertical podcast starter. Features a dark gradient canvas, top show-name badge, animated quote headline, live spectrum bars visualizer wired to the mix, and a high-contrast karaoke caption style ready for `dukcut subtitles --words --use podcast_captions`.",
+      "tags": [
+        "podcast",
+        "shorts",
+        "reels",
+        "tiktok",
+        "vertical",
+        "9:16",
+        "visualizer",
+        "audiogram"
+      ],
+      "aspect": [
+        "9:16"
+      ],
+      "duration": 15.0,
+      "pairs_with": [
+        "lower-third-clean",
+        "caption-karaoke-bold",
+        "look-cinematic-warm",
+        "outro-cta"
+      ],
+      "provides": {
+        "styles": [
+          "badge_label",
+          "episode_heading",
+          "footer_text",
+          "podcast_captions"
+        ],
+        "tracks": [
+          "badge_bg",
+          "badge_text",
+          "headline",
+          "visualizer",
+          "footer",
+          "subs"
+        ]
+      },
+      "variables": [
+        {
+          "name": "accent",
+          "required": false,
+          "default": "#f59e0b",
+          "description": "Accent hex color for badge and visualizer"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "default": 15,
+          "description": "Clip length in seconds"
+        },
+        {
+          "name": "episode_title",
+          "required": false,
+          "default": "Why small teams ship faster",
+          "description": "Highlight hook shown above the visualizer"
+        },
+        {
+          "name": "footer",
+          "required": false,
+          "default": "EP. 42  •  @podcast",
+          "description": "Episode number or handle at the bottom"
+        },
+        {
+          "name": "show_name",
+          "required": false,
+          "default": "THE BUILDER PODCAST",
+          "description": "Podcast or channel badge label at the top"
+        }
+      ],
+      "author": "dukcut",
+      "path": "templates/podcast-clip-9x16/template.json",
+      "readme": "templates/podcast-clip-9x16/README.md",
+      "sha256": "3b9bbb64a1f27ed7b8e4276d1597aba1ba714a01491397da2207e17af980e967"
+    },
+    {
+      "id": "product-launch-promo",
+      "name": "Product Launch Promo",
+      "kind": "project",
+      "summary": "Fast 3-beat 16:9 product reveal (Hook -> Reveal -> CTA) with kinetic typography and 1:1 / 9:16 variants.",
+      "description": "A 12-second high-contrast launch teaser built for software launches, changelogs and social promos. Structured in three crisp beats marked @hook, @reveal, and @cta, with gradient backdrops, animated accent geometry, kinetic word reveals, and built-in square and vertical variants.",
+      "tags": [
+        "promo",
+        "launch",
+        "saas",
+        "product",
+        "ad",
+        "kinetic",
+        "teaser",
+        "16:9"
+      ],
+      "aspect": [
+        "16:9",
+        "1:1",
+        "9:16"
+      ],
+      "duration": 12.0,
+      "pairs_with": [
+        "look-cinematic-warm",
+        "title-card-kinetic",
+        "outro-cta"
+      ],
+      "provides": {
+        "styles": [
+          "promo_cta",
+          "promo_hero",
+          "promo_hook",
+          "promo_tagline",
+          "promo_url"
+        ],
+        "variants": [
+          "square",
+          "vertical"
+        ],
+        "tracks": [
+          "backdrop",
+          "accents",
+          "primary_text",
+          "secondary_text"
+        ]
+      },
+      "variables": [
+        {
+          "name": "accent",
+          "required": false,
+          "default": "#22c55e",
+          "description": "Primary brand accent hex color"
+        },
+        {
+          "name": "cta_text",
+          "required": false,
+          "default": "Try it today",
+          "description": "Call to action in beat 3"
+        },
+        {
+          "name": "hook_line",
+          "required": false,
+          "default": "Video editing shouldn't take all day.",
+          "description": "Opening problem or hook statement (beat 1)"
+        },
+        {
+          "name": "product_name",
+          "required": false,
+          "default": "dukcut",
+          "description": "Product name revealed in beat 2"
+        },
+        {
+          "name": "tagline",
+          "required": false,
+          "default": "Programmatic video for coding agents.",
+          "description": "One-line value proposition under the product name"
+        },
+        {
+          "name": "url",
+          "required": false,
+          "default": "github.com/dukcut/dukcut",
+          "description": "Website or repo URL shown in beat 3"
+        }
+      ],
+      "author": "dukcut",
+      "path": "templates/product-launch-promo/template.json",
+      "readme": "templates/product-launch-promo/README.md",
+      "sha256": "bc67ffd319b7999f591600d0487610224baa3dee4fecb37fa116d8a77066324a"
+    },
+    {
+      "id": "social-quote-card",
+      "name": "Social Quote Card (1:1)",
+      "kind": "project",
+      "summary": "Editorial 1:1 animated quote card for LinkedIn, X and Instagram with a 9:16 vertical variant.",
+      "description": "An 8-second square (1080x1080) typographic quote card featuring a radial dark backdrop, vertical accent bar, staggered line-by-line quote reveal, author attribution, and handle footer. Includes a 9:16 vertical variant for Stories and Reels.",
+      "tags": [
+        "quote",
+        "social",
+        "square",
+        "1:1",
+        "linkedin",
+        "instagram",
+        "x",
+        "typography"
+      ],
+      "aspect": [
+        "1:1",
+        "9:16"
+      ],
+      "duration": 8.0,
+      "pairs_with": [
+        "look-cinematic-warm",
+        "outro-cta"
+      ],
+      "provides": {
+        "styles": [
+          "quote_author",
+          "quote_body",
+          "quote_handle"
+        ],
+        "variants": [
+          "vertical"
+        ],
+        "tracks": [
+          "card_frame",
+          "quote",
+          "author",
+          "footer"
+        ]
+      },
+      "variables": [
+        {
+          "name": "accent",
+          "required": false,
+          "default": "#a855f7",
+          "description": "Accent hex color"
+        },
+        {
+          "name": "author",
+          "required": false,
+          "default": "Alan Kay",
+          "description": "Person attributed to the quote"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "default": 8,
+          "description": "Total duration in seconds"
+        },
+        {
+          "name": "handle",
+          "required": false,
+          "default": "@dukcut",
+          "description": "Account handle or brand footer"
+        },
+        {
+          "name": "quote",
+          "required": false,
+          "default": "“Make the simple things easy and the hard things possible.”",
+          "description": "Main quote text"
+        }
+      ],
+      "author": "dukcut",
+      "path": "templates/social-quote-card/template.json",
+      "readme": "templates/social-quote-card/README.md",
+      "sha256": "c6b0ab07d298f28865e7f71c37b997a1f7e14f3d1594cba8abcd06d3f29e2e18"
+    },
+    {
+      "id": "title-card-kinetic",
+      "name": "Kinetic Chapter Title Card",
+      "kind": "block",
+      "summary": "Reusable `chapter_card` composition with numbered badge and word-by-word kinetic reveal for section dividers.",
+      "description": "Adds a `chapter_card` composition (params: `number`, `heading`) and two styles (`chapter_num`, `chapter_heading`). Reuse it at every chapter boundary in tutorials, documentaries and long-form YouTube videos.",
+      "tags": [
+        "chapter",
+        "title-card",
+        "divider",
+        "kinetic",
+        "tutorial",
+        "youtube"
+      ],
+      "aspect": [
+        "16:9",
+        "9:16"
+      ],
+      "duration": 3.5,
+      "pairs_with": [
+        "youtube-talking-head",
+        "product-launch-promo",
+        "look-cinematic-warm"
+      ],
+      "provides": {
+        "compositions": [
+          "chapter_card"
+        ],
+        "styles": [
+          "chapter_heading",
+          "chapter_num"
+        ]
+      },
+      "variables": [
+        {
+          "name": "accent",
+          "required": false,
+          "default": "#10b981",
+          "description": "Badge accent hex color"
+        },
+        {
+          "name": "heading",
+          "required": false,
+          "default": "Getting Started",
+          "description": "Default chapter title"
+        },
+        {
+          "name": "number",
+          "required": false,
+          "default": "01",
+          "description": "Default chapter number badge text"
+        }
+      ],
+      "author": "dukcut",
+      "path": "templates/title-card-kinetic/template.json",
+      "readme": "templates/title-card-kinetic/README.md",
+      "sha256": "41f0a95a914b9c15c6742896714bf77ea0bf0612a409a1f68ce0a49b805379cb"
+    },
+    {
+      "id": "youtube-talking-head",
+      "name": "YouTube Talking Head",
+      "kind": "project",
+      "summary": "16:9 YouTube tutorial and commentary starter with chapter markers, opening title, and a 9:16 vertical variant.",
+      "description": "A clean 1920x1080@30 talking-head starter built for tutorials, devlogs and essays. Includes a placeholder footage track to replace with your camera take, an animated opening title + accent bar, karaoke-ready caption style, chapter markers (@hook, @main_point, @wrap_up), -14 LUFS loudness target, and a ready-to-render 9:16 vertical variant.",
+      "tags": [
+        "youtube",
+        "talking-head",
+        "tutorial",
+        "explainer",
+        "vlog",
+        "16:9",
+        "vertical-variant"
+      ],
+      "aspect": [
+        "16:9",
+        "9:16"
+      ],
+      "duration": 15.0,
+      "pairs_with": [
+        "intro-minimal",
+        "lower-third-clean",
+        "caption-karaoke-bold",
+        "look-cinematic-warm",
+        "title-card-kinetic",
+        "outro-cta"
+      ],
+      "provides": {
+        "compositions": [
+          "opening_banner"
+        ],
+        "styles": [
+          "captions",
+          "heading",
+          "subhead"
+        ],
+        "variants": [
+          "vertical"
+        ],
+        "tracks": [
+          "video",
+          "titles",
+          "subs"
+        ]
+      },
+      "variables": [
+        {
+          "name": "accent",
+          "required": false,
+          "default": "#3b82f6",
+          "description": "Brand accent hex color"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "default": 15,
+          "description": "Placeholder footage duration in seconds"
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "default": "Full walkthrough and workflow",
+          "description": "Short subtitle line under the main title"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "default": "How Programmatic Video Works",
+          "description": "Opening title text shown over the hook"
+        }
+      ],
+      "author": "dukcut",
+      "path": "templates/youtube-talking-head/template.json",
+      "readme": "templates/youtube-talking-head/README.md",
+      "sha256": "f071e4816a9fdbe1380a40ec4d3ed1ae1db53a65011de1c0c589a633282d758e"
+    }
+  ]
+}

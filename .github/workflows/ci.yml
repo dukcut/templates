@@ -1,0 +1,14 @@
+name: Validate templates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify index.json and template metadata
+        run: python3 scripts/build-index.py --check

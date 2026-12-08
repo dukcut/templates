@@ -1,0 +1,15 @@
+{
+  "id": "caption-karaoke-bold",
+  "name": "Bold Karaoke & Pill Caption Styles",
+  "kind": "block",
+  "summary": "Two ready-to-use word-by-word caption styles (`captions_karaoke` and `captions_pill`) for `dukcut subtitles --words --use`.",
+  "description": "Adds two high-contrast, mobile-legible text styles to any project without touching your timeline tracks: `captions_karaoke` (white bold outline with active yellow highlight and pop entrance) and `captions_pill` (rounded color pill behind the spoken word).",
+  "tags": ["captions", "subtitles", "karaoke", "shorts", "reels", "tiktok", "style"],
+  "aspect": ["16:9", "9:16", "1:1"],
+  "pairs_with": [
+    "youtube-talking-head",
+    "podcast-clip-9x16",
+    "lower-third-clean"
+  ],
+  "author": "dukcut"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "youtube-talking-head",
+  "name": "YouTube Talking Head",
+  "kind": "project",
+  "summary": "16:9 YouTube tutorial and commentary starter with chapter markers, opening title, and a 9:16 vertical variant.",
+  "description": "A clean 1920x1080@30 talking-head starter built for tutorials, devlogs and essays. Includes a placeholder footage track to replace with your camera take, an animated opening title + accent bar, karaoke-ready caption style, chapter markers (@hook, @main_point, @wrap_up), -14 LUFS loudness target, and a ready-to-render 9:16 vertical variant.",
+  "tags": ["youtube", "talking-head", "tutorial", "explainer", "vlog", "16:9", "vertical-variant"],
+  "aspect": ["16:9", "9:16"],
+  "duration": 15.0,
+  "pairs_with": [
+    "intro-minimal",
+    "lower-third-clean",
+    "caption-karaoke-bold",
+    "look-cinematic-warm",
+    "title-card-kinetic",
+    "outro-cta"
+  ],
+  "author": "dukcut"
+}

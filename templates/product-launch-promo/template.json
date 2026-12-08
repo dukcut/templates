@@ -1,0 +1,239 @@
+{
+  "$vars": {
+    "hook_line": {
+      "description": "Opening problem or hook statement (beat 1)",
+      "default": "Video editing shouldn't take all day."
+    },
+    "product_name": {
+      "description": "Product name revealed in beat 2",
+      "default": "dukcut"
+    },
+    "tagline": {
+      "description": "One-line value proposition under the product name",
+      "default": "Programmatic video for coding agents."
+    },
+    "cta_text": {
+      "description": "Call to action in beat 3",
+      "default": "Try it today"
+    },
+    "url": {
+      "description": "Website or repo URL shown in beat 3",
+      "default": "github.com/dukcut/dukcut"
+    },
+    "accent": {
+      "description": "Primary brand accent hex color",
+      "default": "#22c55e"
+    }
+  },
+  "version": 1,
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "background": "#05070d",
+    "loudness": -14
+  },
+  "assets": {},
+  "styles": {
+    "promo_hook": {
+      "size": 0.095,
+      "color": "#f8fafc",
+      "max_width": 0.78,
+      "line_height": 1.15
+    },
+    "promo_hero": {
+      "size": 0.16,
+      "color": "#ffffff",
+      "letter_spacing": -0.02,
+      "shadow": true
+    },
+    "promo_tagline": {
+      "size": 0.052,
+      "color": "#cbd5e1",
+      "max_width": 0.75
+    },
+    "promo_cta": {
+      "size": 0.085,
+      "color": "#ffffff",
+      "shadow": true
+    },
+    "promo_url": {
+      "size": 0.042,
+      "color": "{{accent}}",
+      "letter_spacing": 0.04
+    }
+  },
+  "tracks": [
+    {
+      "id": "backdrop",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "bg_hook",
+          "shape": {
+            "size": [1, 1],
+            "gradient": {
+              "angle": 135,
+              "stops": ["#090d16", "#111827"]
+            }
+          },
+          "start": 0,
+          "duration": 3.5
+        },
+        {
+          "id": "bg_reveal",
+          "shape": {
+            "size": [1, 1],
+            "gradient": {
+              "kind": "radial",
+              "center": [0.5, 0.5],
+              "radius": 0.85,
+              "stops": ["#14281d", "#05070d"]
+            }
+          },
+          "start": 3.5,
+          "duration": 4.5,
+          "transition": { "kind": "dissolve", "duration": 0.35 }
+        },
+        {
+          "id": "bg_cta",
+          "shape": {
+            "size": [1, 1],
+            "gradient": {
+              "angle": 160,
+              "stops": ["#0f172a", "#020617"]
+            }
+          },
+          "start": 8.0,
+          "duration": 4.0,
+          "transition": { "kind": "dissolve", "duration": 0.35 }
+        }
+      ]
+    },
+    {
+      "id": "accents",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "reveal_rule",
+          "shape": {
+            "size": [0.22, 0.01],
+            "radius": 0.005,
+            "color": "{{accent}}"
+          },
+          "position": [0, 0.14],
+          "scale": [
+            { "t": 0, "v": 0.05, "ease": "out_cubic" },
+            { "t": 0.5, "v": 1.0 }
+          ],
+          "start": 3.7,
+          "duration": 4.1,
+          "fade_out": 0.3
+        },
+        {
+          "id": "cta_pill",
+          "shape": {
+            "size": [0.46, 0.11],
+            "radius": 0.055,
+            "color": "#111827",
+            "outline": 0.004,
+            "outline_color": "{{accent}}"
+          },
+          "position": [0, 0.24],
+          "start": 8.2,
+          "duration": 3.6,
+          "fade_in": 0.3,
+          "fade_out": 0.35
+        }
+      ]
+    },
+    {
+      "id": "primary_text",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "hook_text",
+          "text": {
+            "style": "promo_hook",
+            "content": "{{hook_line}}",
+            "animate": {
+              "in": { "preset": "rise", "by": "word", "duration": 0.7 },
+              "out": "fade"
+            }
+          },
+          "start": 0.2,
+          "duration": 3.1
+        },
+        {
+          "id": "hero_name",
+          "text": {
+            "style": "promo_hero",
+            "content": "{{product_name}}",
+            "animate": {
+              "in": { "preset": "pop", "by": "letter", "duration": 0.55 },
+              "out": "fade"
+            }
+          },
+          "position": [0, -0.06],
+          "start": 3.65,
+          "duration": 4.15
+        },
+        {
+          "id": "cta_headline",
+          "text": {
+            "style": "promo_cta",
+            "content": "{{cta_text}}",
+            "animate": {
+              "in": { "preset": "rise", "by": "word", "duration": 0.5 },
+              "out": "fade"
+            }
+          },
+          "position": [0, -0.1],
+          "start": 8.15,
+          "duration": 3.65
+        }
+      ]
+    },
+    {
+      "id": "secondary_text",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "hero_tagline",
+          "text": {
+            "style": "promo_tagline",
+            "content": "{{tagline}}",
+            "animate": {
+              "in": { "preset": "fade", "by": "word", "duration": 0.5 },
+              "out": "fade"
+            }
+          },
+          "position": [0, 0.3],
+          "start": 4.2,
+          "duration": 3.6
+        },
+        {
+          "id": "cta_url",
+          "text": {
+            "style": "promo_url",
+            "content": "{{url}}"
+          },
+          "position": [0, 0.24],
+          "start": 8.35,
+          "duration": 3.45,
+          "fade_in": 0.3,
+          "fade_out": 0.35
+        }
+      ]
+    }
+  ],
+  "markers": [
+    { "id": "hook", "at": 0, "chapter": "Hook", "note": "Problem statement" },
+    { "id": "reveal", "at": 3.5, "chapter": "Reveal", "note": "Product name and tagline" },
+    { "id": "cta", "at": 8.0, "chapter": "Call to Action", "note": "Closing URL card" }
+  ],
+  "variants": {
+    "square": { "width": 1080, "height": 1080, "fit": "cover" },
+    "vertical": { "width": 1080, "height": 1920, "fit": "cover" }
+  }
+}

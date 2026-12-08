@@ -1,0 +1,17 @@
+{
+  "id": "outro-cta",
+  "name": "Outro Call-to-Action Card",
+  "kind": "block",
+  "summary": "4-second closing subscribe / follow card with animated headline, pill CTA button and channel handle.",
+  "description": "A ready-to-append 4-second end screen built for YouTube, tutorials and social videos. Append onto a new project with `--append outro-cta` or onto an existing timeline with `dukcut templates add outro-cta project.json --at end`.",
+  "tags": ["outro", "cta", "subscribe", "end-screen", "youtube"],
+  "aspect": ["16:9", "9:16"],
+  "duration": 4.0,
+  "pairs_with": [
+    "youtube-talking-head",
+    "product-launch-promo",
+    "podcast-clip-9x16",
+    "intro-minimal"
+  ],
+  "author": "dukcut"
+}

@@ -1,0 +1,44 @@
+{
+  "$vars": {
+    "active_color": {
+      "description": "Highlight color for the active word in `captions_karaoke`",
+      "default": "#facc15"
+    },
+    "pill_color": {
+      "description": "Background pill color for the active word in `captions_pill`",
+      "default": "#2563eb"
+    },
+    "size": {
+      "description": "Letter height as a fraction of canvas height",
+      "default": 0.062
+    }
+  },
+  "styles": {
+    "captions_karaoke": {
+      "size": "{{size}}",
+      "color": "#ffffff",
+      "max_width": 0.84,
+      "outline": 0.13,
+      "outline_color": "#000000",
+      "shadow": true,
+      "karaoke": {
+        "entrance": "pop",
+        "active_color": "{{active_color}}",
+        "active_scale": 1.12
+      }
+    },
+    "captions_pill": {
+      "size": "{{size}}",
+      "color": "#ffffff",
+      "max_width": 0.84,
+      "outline": 0.08,
+      "outline_color": "#000000",
+      "shadow": true,
+      "karaoke": {
+        "active_color": "#ffffff",
+        "active_background": "{{pill_color}}",
+        "active_scale": 1.06
+      }
+    }
+  }
+}

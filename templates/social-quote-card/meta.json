@@ -1,0 +1,15 @@
+{
+  "id": "social-quote-card",
+  "name": "Social Quote Card (1:1)",
+  "kind": "project",
+  "summary": "Editorial 1:1 animated quote card for LinkedIn, X and Instagram with a 9:16 vertical variant.",
+  "description": "An 8-second square (1080x1080) typographic quote card featuring a radial dark backdrop, vertical accent bar, staggered line-by-line quote reveal, author attribution, and handle footer. Includes a 9:16 vertical variant for Stories and Reels.",
+  "tags": ["quote", "social", "square", "1:1", "linkedin", "instagram", "x", "typography"],
+  "aspect": ["1:1", "9:16"],
+  "duration": 8.0,
+  "pairs_with": [
+    "look-cinematic-warm",
+    "outro-cta"
+  ],
+  "author": "dukcut"
+}

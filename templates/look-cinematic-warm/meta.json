@@ -1,0 +1,17 @@
+{
+  "id": "look-cinematic-warm",
+  "name": "Warm Cinematic Look",
+  "kind": "block",
+  "summary": "Adjustment-layer track adding warm film color grade, gentle contrast lift, subtle vignette and fine film grain.",
+  "description": "Adds a top adjustment track (`look_warm`) over the timeline that grades every track beneath it with warm temperature, slight contrast boost, slightly trimmed saturation, a soft vignette and subtle film grain. Adjust `opacity` to dial the strength up or down.",
+  "tags": ["look", "grade", "color", "cinematic", "warm", "film", "adjustment"],
+  "aspect": ["16:9", "9:16", "1:1"],
+  "duration": 60.0,
+  "pairs_with": [
+    "youtube-talking-head",
+    "product-launch-promo",
+    "social-quote-card",
+    "podcast-clip-9x16"
+  ],
+  "author": "dukcut"
+}

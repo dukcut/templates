@@ -1,0 +1,139 @@
+{
+  "$vars": {
+    "quote": {
+      "description": "Main quote text",
+      "default": "“Make the simple things easy and the hard things possible.”"
+    },
+    "author": {
+      "description": "Person attributed to the quote",
+      "default": "Alan Kay"
+    },
+    "handle": {
+      "description": "Account handle or brand footer",
+      "default": "@dukcut"
+    },
+    "accent": {
+      "description": "Accent hex color",
+      "default": "#a855f7"
+    },
+    "duration": {
+      "description": "Total duration in seconds",
+      "default": 8
+    }
+  },
+  "version": 1,
+  "output": {
+    "width": 1080,
+    "height": 1080,
+    "fps": 30,
+    "background": {
+      "kind": "radial",
+      "center": [0.25, 0.25],
+      "radius": 0.95,
+      "stops": ["#1e1b2e", "#090b12"]
+    }
+  },
+  "assets": {},
+  "styles": {
+    "quote_body": {
+      "size": 0.068,
+      "color": "#f8fafc",
+      "align": "left",
+      "max_width": 0.76,
+      "line_height": 1.25
+    },
+    "quote_author": {
+      "size": 0.038,
+      "color": "{{accent}}",
+      "align": "left",
+      "max_width": 0.76
+    },
+    "quote_handle": {
+      "size": 0.026,
+      "color": "#94a3b8",
+      "letter_spacing": 0.06
+    }
+  },
+  "tracks": [
+    {
+      "id": "card_frame",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "accent_bar",
+          "shape": {
+            "size": [0.014, 0.42],
+            "radius": 0.007,
+            "color": "{{accent}}"
+          },
+          "position": [-0.82, -0.04],
+          "start": 0,
+          "duration": "{{duration}}",
+          "fade_in": 0.35,
+          "fade_out": 0.4
+        }
+      ]
+    },
+    {
+      "id": "quote",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "quote_text",
+          "text": {
+            "style": "quote_body",
+            "content": "{{quote}}",
+            "animate": {
+              "in": { "preset": "rise", "by": "word", "duration": 0.9 },
+              "out": "fade"
+            }
+          },
+          "position": [0.04, -0.1],
+          "start": 0.2,
+          "duration": "{{duration}}"
+        }
+      ]
+    },
+    {
+      "id": "author",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "author_text",
+          "text": {
+            "style": "quote_author",
+            "content": "— {{author}}",
+            "animate": {
+              "in": { "preset": "fade", "by": "line", "duration": 0.5 }
+            }
+          },
+          "position": [0.04, 0.32],
+          "start": 0.9,
+          "duration": 7.1,
+          "fade_out": 0.4
+        }
+      ]
+    },
+    {
+      "id": "footer",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "handle_text",
+          "text": {
+            "style": "quote_handle",
+            "content": "{{handle}}"
+          },
+          "position": [0, 0.8],
+          "start": 0,
+          "duration": "{{duration}}",
+          "fade_in": 0.3,
+          "fade_out": 0.4
+        }
+      ]
+    }
+  ],
+  "variants": {
+    "vertical": { "width": 1080, "height": 1920, "fit": "contain" }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "$vars": {
+    "eyebrow": {
+      "description": "Small uppercase label above the title",
+      "default": "NEW EPISODE"
+    },
+    "title": {
+      "description": "Main intro headline",
+      "default": "Programmatic Video"
+    },
+    "accent": {
+      "description": "Accent line hex color",
+      "default": "#3b82f6"
+    }
+  },
+  "styles": {
+    "intro_eyebrow": {
+      "size": 0.032,
+      "color": "{{accent}}",
+      "letter_spacing": 0.12
+    },
+    "intro_title": {
+      "size": 0.11,
+      "color": "#ffffff",
+      "max_width": 0.82,
+      "shadow": true
+    }
+  },
+  "tracks": [
+    {
+      "id": "video",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "intro_bg",
+          "shape": {
+            "size": [1, 1],
+            "gradient": {
+              "kind": "radial",
+              "center": [0.5, 0.45],
+              "radius": 0.9,
+              "stops": ["#172033", "#070a12"]
+            }
+          },
+          "start": 0,
+          "duration": 3.0,
+          "fade_out": 0.35
+        }
+      ]
+    },
+    {
+      "id": "intro_accent",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "intro_line",
+          "shape": {
+            "size": [0.24, 0.008],
+            "radius": 0.004,
+            "color": "{{accent}}"
+          },
+          "position": [0, -0.22],
+          "scale": [
+            { "t": 0, "v": 0.05, "ease": "out_cubic" },
+            { "t": 0.45, "v": 1.0 }
+          ],
+          "start": 0.15,
+          "duration": 2.65,
+          "fade_out": 0.35
+        }
+      ]
+    },
+    {
+      "id": "intro_eyebrow_track",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "intro_eyebrow_clip",
+          "text": {
+            "style": "intro_eyebrow",
+            "content": "{{eyebrow}}",
+            "animate": {
+              "in": { "preset": "fade", "by": "letter", "duration": 0.4 },
+              "out": "fade"
+            }
+          },
+          "position": [0, -0.32],
+          "start": 0.2,
+          "duration": 2.6
+        }
+      ]
+    },
+    {
+      "id": "titles",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "intro_title_clip",
+          "text": {
+            "style": "intro_title",
+            "content": "{{title}}",
+            "animate": {
+              "in": { "preset": "rise", "by": "word", "duration": 0.55 },
+              "out": "fade"
+            }
+          },
+          "position": [0, 0.02],
+          "start": 0.25,
+          "duration": 2.55
+        }
+      ]
+    }
+  ],
+  "markers": [
+    { "id": "intro_start", "at": 0, "chapter": "Opening" }
+  ]
+}
